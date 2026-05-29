@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!--
+    Replace https://yourdomain.com with your actual domain after deployment.
+    Netlify auto-assigns a domain, or you can add a custom one.
+  -->
+  <url>
+    <loc>https://yourdomain.com/</loc>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

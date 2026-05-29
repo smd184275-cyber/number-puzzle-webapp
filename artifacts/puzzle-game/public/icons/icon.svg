@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#0d0d1a"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <!-- 3x3 puzzle grid (8 tiles + 1 blank) -->
+  <rect x="60"  y="60"  width="120" height="120" rx="20" fill="url(#g)"/>
+  <rect x="196" y="60"  width="120" height="120" rx="20" fill="url(#g)"/>
+  <rect x="332" y="60"  width="120" height="120" rx="20" fill="url(#g)"/>
+  <rect x="60"  y="196" width="120" height="120" rx="20" fill="url(#g)"/>
+  <!-- Blank tile (center) shown as empty/dimmed -->
+  <rect x="196" y="196" width="120" height="120" rx="20" fill="url(#g)" opacity="0.18"/>
+  <rect x="332" y="196" width="120" height="120" rx="20" fill="url(#g)"/>
+  <rect x="60"  y="332" width="120" height="120" rx="20" fill="url(#g)"/>
+  <rect x="196" y="332" width="120" height="120" rx="20" fill="url(#g)"/>
+  <!-- Bottom-right slot empty (no tile) -->
+</svg>

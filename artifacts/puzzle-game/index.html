@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f1a" />
+  <meta name="description" content="PuzzleSlide — Sliding Number Puzzle with unlimited levels, daily challenges, and offline support." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PuzzleSlide" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="PuzzleSlide — Sliding Number Puzzle" />
+  <meta property="og:description" content="Unlimited sliding puzzle levels with daily challenges." />
+  <meta property="og:type" content="website" />
+
+  <title>PuzzleSlide</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Touch icon for iOS -->
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <!-- SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
+  <!-- Google Fonts: Inter for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./src/css/style.css" />
+</head>
+<body class="dark">
+
+  <!-- ══════════════════════════════════════════════
+       SPLASH SCREEN — shown on first load
+  ══════════════════════════════════════════════ -->
+  <div id="splash-screen" class="screen active" aria-hidden="true">
+    <div class="splash-inner">
+      <svg class="splash-icon" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2"  y="2"  width="20" height="20" rx="5" fill="url(#sg)"/>
+        <rect x="26" y="2"  width="20" height="20" rx="5" fill="url(#sg)"/>
+        <rect x="50" y="2"  width="20" height="20" rx="5" fill="url(#sg)"/>
+        <rect x="2"  y="26" width="20" height="20" rx="5" fill="url(#sg)"/>
+        <rect x="50" y="26" width="20" height="20" rx="5" fill="url(#sg)"/>
+        <rect x="2"  y="50" width="20" height="20" rx="5" fill="url(#sg)"/>
+        <rect x="26" y="50" width="20" height="20" rx="5" fill="url(#sg)"/>
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1 class="splash-title">PuzzleSlide</h1>
+      <p class="splash-sub">Sliding Number Puzzle</p>
+      <div class="splash-loader-wrap">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       HOME SCREEN
+  ══════════════════════════════════════════════ -->
+  <div id="home-screen" class="screen" role="main">
+
+    <header class="home-header">
+      <div class="home-logo">
+        <svg width="26" height="26" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <rect x="2"  y="2"  width="20" height="20" rx="5" fill="url(#hg)"/>
+          <rect x="26" y="2"  width="20" height="20" rx="5" fill="url(#hg)"/>
+          <rect x="50" y="2"  width="20" height="20" rx="5" fill="url(#hg)"/>
+          <rect x="2"  y="26" width="20" height="20" rx="5" fill="url(#hg)"/>
+          <rect x="50" y="26" width="20" height="20" rx="5" fill="url(#hg)"/>
+          <rect x="2"  y="50" width="20" height="20" rx="5" fill="url(#hg)"/>
+          <rect x="26" y="50" width="20" height="20" rx="5" fill="url(#hg)"/>
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">PuzzleSlide</span>
+      </div>
+      <div class="home-header-actions">
+        <button id="sound-toggle-btn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">
+          <!-- Sound ON icon -->
+          <svg id="sound-on-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <!-- Sound OFF icon (hidden by default) -->
+          <svg id="sound-off-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Open settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Player stats strip -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <span class="stat-val" id="home-level">1</span>
+        <span class="stat-label">Level</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-val" id="home-coins">0</span>
+        <span class="stat-label">Coins</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-val" id="home-streak">0</span>
+        <span class="stat-label">Streak</span>
+      </div>
+    </div>
+
+    <!-- Puzzle mode selector -->
+    <div class="section-label">Choose Mode</div>
+    <div class="mode-selector" role="radiogroup" aria-label="Puzzle size">
+      <button class="mode-btn active" data-mode="3" role="radio" aria-checked="true">
+        <span class="mode-grid-label">3×3</span>
+        <span class="mode-difficulty">Easy</span>
+      </button>
+      <button class="mode-btn" data-mode="4" role="radio" aria-checked="false">
+        <span class="mode-grid-label">4×4</span>
+        <span class="mode-difficulty">Medium</span>
+      </button>
+      <button class="mode-btn" data-mode="5" role="radio" aria-checked="false">
+        <span class="mode-grid-label">5×5</span>
+        <span class="mode-difficulty">Hard</span>
+      </button>
+    </div>
+
+    <!-- Best scores -->
+    <div class="section-label">Best Scores</div>
+    <div class="best-scores-row">
+      <div class="score-card">
+        <div class="score-card-size">3×3</div>
+        <div class="score-card-moves" id="best-3">—</div>
+        <div class="score-card-unit">moves</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-size">4×4</div>
+        <div class="score-card-moves" id="best-4">—</div>
+        <div class="score-card-unit">moves</div>
+      </div>
+      <div class="score-card">
+        <div class="score-card-size">5×5</div>
+        <div class="score-card-moves" id="best-5">—</div>
+        <div class="score-card-unit">moves</div>
+      </div>
+    </div>
+
+    <!-- Main action buttons -->
+    <div class="home-cta">
+      <button id="start-btn" class="primary-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Start Game
+      </button>
+      <button id="daily-btn" class="secondary-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="8" y1="14" x2="8" y2="14" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="14" x2="12" y2="14" stroke-width="3" stroke-linecap="round"/>
+          <line x1="16" y1="14" x2="16" y2="14" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        Daily Challenge
+      </button>
+    </div>
+
+    <!-- Continue saved game (shown if a save exists) -->
+    <button id="continue-btn" class="continue-btn" style="display:none" aria-label="Continue saved game">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 12h18M13 6l6 6-6 6"/>
+      </svg>
+      Continue Saved Game
+    </button>
+
+    <!-- PWA install prompt (shown if installable) -->
+    <button id="install-btn" class="install-btn" style="display:none" aria-label="Install app">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Install App
+    </button>
+
+    <footer class="home-footer">
+      <span>PuzzleSlide v1.0</span>
+      <span class="footer-dot">·</span>
+      <span>Play Offline</span>
+      <span class="footer-dot">·</span>
+      <span>Family Friendly</span>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       GAME SCREEN
+  ══════════════════════════════════════════════ -->
+  <div id="game-screen" class="screen" role="main" aria-label="Game">
+
+    <!-- Top bar -->
+    <div class="game-topbar">
+      <button id="back-btn" class="icon-btn" aria-label="Back to home">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+      <div class="game-title-area">
+        <span id="game-mode-badge" class="mode-badge">3×3</span>
+        <span id="game-level-text" class="game-level-text">Level 1</span>
+      </div>
+      <button id="pause-btn" class="icon-btn" aria-label="Pause game">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Game stats bar -->
+    <div class="game-stats-bar">
+      <div class="game-stat-item">
+        <div class="game-stat-label">Moves</div>
+        <div class="game-stat-val" id="move-counter">0</div>
+      </div>
+      <div class="game-stat-item center-stat">
+        <div class="game-stat-label">Time</div>
+        <div class="game-stat-val timer-val" id="timer-display">0:00</div>
+      </div>
+      <div class="game-stat-item">
+        <div class="game-stat-label">Best</div>
+        <div class="game-stat-val" id="best-display">—</div>
+      </div>
+    </div>
+
+    <!-- Puzzle board container -->
+    <div class="puzzle-container">
+      <div id="puzzle-board" class="puzzle-board" role="grid" aria-label="Sliding number puzzle board">
+        <!-- Tiles are injected dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span class="progress-label">Progress</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Game action buttons -->
+    <div class="game-actions">
+      <button id="undo-btn" class="game-action-btn" aria-label="Undo last move">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 14 4 9 9 4"/>
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+        </svg>
+        <span>Undo</span>
+      </button>
+      <button id="hint-btn" class="game-action-btn" aria-label="Show hint">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span>Hint</span>
+      </button>
+      <button id="restart-btn" class="game-action-btn" aria-label="Restart puzzle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+        </svg>
+        <span>Restart</span>
+      </button>
+      <button id="new-btn" class="game-action-btn" aria-label="New puzzle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>New</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       WIN POPUP
+  ══════════════════════════════════════════════ -->
+  <div id="win-popup" class="popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Puzzle solved">
+    <!-- Lightweight confetti canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="popup-card win-card">
+      <div class="win-emoji" aria-hidden="true">🎉</div>
+      <h2 class="win-title">Puzzle Solved!</h2>
+      <div id="win-best-badge" class="win-best-badge" style="display:none">⭐ New Best!</div>
+      <div class="win-stats-row">
+        <div class="win-stat">
+          <div class="win-stat-val" id="win-moves">0</div>
+          <div class="win-stat-label">Moves</div>
+        </div>
+        <div class="win-stat">
+          <div class="win-stat-val" id="win-time">0:00</div>
+          <div class="win-stat-label">Time</div>
+        </div>
+        <div class="win-stat">
+          <div class="win-stat-val coins-earn" id="win-coins">+10</div>
+          <div class="win-stat-label">Coins</div>
+        </div>
+      </div>
+      <div class="popup-actions">
+        <button id="win-next-btn" class="primary-btn">Next Level</button>
+        <button id="win-home-btn" class="ghost-btn">Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       PAUSE POPUP
+  ══════════════════════════════════════════════ -->
+  <div id="pause-popup" class="popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Game paused">
+    <div class="popup-card">
+      <h2 class="popup-title">Paused</h2>
+      <div class="popup-actions column-actions">
+        <button id="resume-btn" class="primary-btn">Resume</button>
+        <button id="pause-restart-btn" class="secondary-btn">Restart Puzzle</button>
+        <button id="pause-home-btn" class="ghost-btn">Exit to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SETTINGS POPUP
+  ══════════════════════════════════════════════ -->
+  <div id="settings-popup" class="popup-overlay hidden" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="popup-card">
+      <div class="popup-toprow">
+        <h2 class="popup-title">Settings</h2>
+        <button id="settings-close-btn" class="icon-btn" aria-label="Close settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Sound Effects</div>
+            <div class="setting-desc">Tile click &amp; win sounds</div>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle sound">
+            <input type="checkbox" id="setting-sound" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Vibration</div>
+            <div class="setting-desc">Haptic feedback on moves</div>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle vibration">
+            <input type="checkbox" id="setting-vibration" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Tile Numbers</div>
+            <div class="setting-desc">Show numbers on tiles</div>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle tile numbers">
+            <input type="checkbox" id="setting-numbers" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-name">Tile Colors</div>
+            <div class="setting-desc">Gradient color on tiles</div>
+          </div>
+          <label class="toggle-switch" aria-label="Toggle tile colors">
+            <input type="checkbox" id="setting-colors" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <button id="reset-progress-btn" class="danger-btn">Reset All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main game entry point (vanilla JS module) -->
+  <script type="module" src="./src/js/script.js"></script>
+</body>
+</html>
